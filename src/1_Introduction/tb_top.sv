@@ -28,6 +28,7 @@ endclass : my_env
 class base_test extends uvm_test;
 
     //register our class with factory since it is a uvm_component
+    //and does some overrides for funct
     `uvm_component_utils(base_test)
 
     //declare a handle to our env

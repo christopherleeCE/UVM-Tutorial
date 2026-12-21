@@ -166,4 +166,96 @@ class top_comp extends uvm_component;
   	endfunction
 endclass
 
+//control nobs for the monitor
+bit enable_check    = 1;
+bit enable_coverage = 1;
+
+virtual task run_phase(uvm_phase phase);
+    ...
+    if (enable_check)
+        check_protocol(tr);
+
+    if (enable_coverage)
+        cg_trans.sample();
+    ...
+endtask
+
+//does the same thing (no ifs tho)
+uvm_config_db #(bit)::set(this, "*.agt0.monitor", "enable_check", 0);
+uvm_config_db #(bit)::set(this, "*.agt0.monitor", "enable_coverage", 0);
+
+virtual class uvm_subscriber #(type T=int) extends uvm_component;
+    typedef uvm_subscriber #(T) this_type;
+
+    uvm_analysis_imp #(T, this_type) analysis_export;
+
+    function new(string name, uvm_component parent);
+        super.new(name, parent);
+        analysis_export = new("analysis_imp", this);
+    endfunction
+
+    //not imp'd by design, this is required to be imp'd by the derived classes
+    pure virtual function void write(T t);
+endclass
+
+
+//agent stuff?????
+virtual function void build_phase(uvm_phase phase);
+  super.build_phase(phase);
+
+  m_sequencer = uvm_sequencer#(reg_transaction)::type_id::create("m_sequencer", this);
+  m_driver    = reg_driver::type_id::create("m_driver", this);
+endfunction
+
+virtual function void connect_phase(uvm_phase phase);
+  super.connect_phase(phase);
+
+  // Connect the driver's seq_item_port to the sequencer's seq_item_export
+  m_driver.seq_item_port.connect(m_sequencer.seq_item_export);
+endfunction
+
+
+//preventing this sim from ending early
+//this is in test.sv
+task run_phase(uvm_phase phase);
+  reg_sequence seq;
+  seq = reg_sequence::type_id::create("seq");
+
+  phase.raise_objection(this);
+  seq.start(m_sequencer);
+  phase.drop_objection(this);
+endtask
+
+//A default sequence is a sequence you tell UVM to start automatically on a sequencer at the beginning of a given phase, so no test code has to call start().
+//here prebody and post body is needed
+class reg_sequence extends uvm_sequence #(reg_transaction);
+
+  `uvm_object_utils(reg_sequence)
+
+  function new(string name = "reg_sequence");
+    super.new(name);
+  endfunction
+
+  virtual task pre_body();
+    uvm_phase starting_phase = get_starting_phase();
+    if (starting_phase != null)
+      starting_phase.raise_objection(this);
+  endtask
+
+  virtual task body();
+    repeat (5) begin
+      req = reg_transaction::type_id::create("req");
+      start_item(req);
+      assert(req.randomize());
+      finish_item(req);
+    end
+  endtask
+
+  virtual task post_body();
+    uvm_phase starting_phase = get_starting_phase();
+    if (starting_phase != null)
+      starting_phase.drop_objection(this);
+  endtask
+
+endclass
 `endif

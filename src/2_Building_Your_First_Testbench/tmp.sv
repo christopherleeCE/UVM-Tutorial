@@ -258,4 +258,10 @@ class reg_sequence extends uvm_sequence #(reg_transaction);
   endtask
 
 endclass
+
+//in evn.sv, this connects the scoreboard to the monitor (who is in an agent)
+    virtual function void connect_phase(uvm_phase phase);
+        super.connect_phase(phase);
+        m_agent.m_monitor.mon_analysis_port.connect(m_scoreboard.ap_imp);
+    endfunction
 `endif

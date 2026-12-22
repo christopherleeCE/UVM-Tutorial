@@ -19,6 +19,16 @@ class reg_driver extends uvm_driver #(reg_transaction);
         if (!uvm_config_db #(virtual reg_if)::get(this, "", "vif", vif)) begin
             `uvm_fatal(get_type_name(), "Didn't get handle to virtual interface reg_if")
 
+        /*
+        That just leaves one question: where does reg_driver's scope string, "uvm_test_top.m_top_env.m_agent.m_driver",
+        actually come from? It's nothing more than reg_driver's own full name in the component hierarchy
+        - get(this, "", "vif", vif) passes this and an empty string, which together mean "use exactly my own position,
+        nothing more." That position is built up piece by piece, one level per component:
+
+        set(null, "uvm_test_top.*", "vif", reg_if0);  // post reg_if0 as "vif" for anything under uvm_test_top
+        get(this, "", "vif", vif);                    // is there a "vif" for me? if so, put it in vif
+        */
+
         end//after this vif is a refrence to a handle from the top so it can ac actually touch signals
     endfunction
 

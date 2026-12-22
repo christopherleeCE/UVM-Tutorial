@@ -20,4 +20,11 @@ module tb_top;
         $dumpvars;
     end
 
+    /*
+    run_test("reg_test") instantiates reg_test, and UVM always names thetop-level test instance uvm_test_top, regardless of the class's actual name
+    reg_test owns m_top_env, a reg_env
+    reg_env owns m_agent, a reg_agent
+    reg_agent owns m_driver, the actual reg_driver instance asking for vif
+    */
+
 endmodule

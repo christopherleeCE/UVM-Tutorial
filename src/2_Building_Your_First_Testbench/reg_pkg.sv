@@ -9,14 +9,15 @@ package reg_pkg;
     import uvm_pkg::*;
     `include "uvm_macros.svh"
 
-    `include "2_Building_Your_First_Testbench/reg_transaction.sv"
-    `include "2_Building_Your_First_Testbench/reg_driver.sv"
-    `include "2_Building_Your_First_Testbench/reg_monitor.sv"
-    `include "2_Building_Your_First_Testbench/reg_coverage.sv"
-    `include "2_Building_Your_First_Testbench/reg_sequencer.sv"
-    `include "2_Building_Your_First_Testbench/reg_sequence.sv"
-    `include "2_Building_Your_First_Testbench/reg_agent.sv"
-    `include "2_Building_Your_First_Testbench/reg_scoreboard.sv"
-    `include "2_Building_Your_First_Testbench/reg_env.sv"
-    `include "2_Building_Your_First_Testbench/reg_test.sv"
+    `include "2_Building_Your_First_Testbench/reg_transaction.svh"
+    `include "2_Building_Your_First_Testbench/reg_driver.svh"
+    `include "2_Building_Your_First_Testbench/reg_monitor.svh"
+    `include "2_Building_Your_First_Testbench/reg_coverage.svh"
+    `include "2_Building_Your_First_Testbench/reg_sequencer.svh"
+    `include "2_Building_Your_First_Testbench/reg_sequence.svh"
+    `include "2_Building_Your_First_Testbench/reg_agent.svh"
+    `include "2_Building_Your_First_Testbench/reg_scoreboard.svh"
+    `include "2_Building_Your_First_Testbench/reg_env.svh"
+    `include "2_Building_Your_First_Testbench/reg_test.svh"
+
 endpackage

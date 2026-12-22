@@ -9,7 +9,7 @@ SHELL		:= /bin/bash
 .SHELLFLAGS	:= -o pipefail -c
 
 VERILATOR	:= verilator
-UVM_HOME	?= $(HOME)/src/uvm
+UVM_HOME	?= $(HOME)/src/uvm-verilator
 SV_DIR		?= ./1_Introduction
 SEED		?= 1
 TRACE		?= 1
@@ -23,14 +23,14 @@ TB_FILES := $(UVM_HOME)/src/uvm_pkg.sv \
 			./uvm_tb/uvm_tb_pkg.sv \
 			./uvm_tb/uvm_tb.sv
 
-SRC_FILES	:= $(UVM_HOME)/src/uvm_pkg.sv $(SV_DIR)/reg_if.sv $(SV_DIR)/reg_block.sv $(SV_DIR)/reg_pkg.sv $(SV_DIR)/tb_top.sv
+SRC_FILES	:= $(UVM_HOME)/src/uvm_pkg.sv $(SV_DIR)/*.sv
 
 SIM_EXE		:= $(BUILD_DIR)/sim
 
 #both lint and build
 COMMON_FLAGS := -I$(UVM_HOME)/src --timing --assert -sv --top-module $(TOP) \
                 '+define+GOLD_FILE="$(GOLD_FILE)"' -Wno-fatal \
-				+incdir+$(UVM_HOME)/src -Wno-WIDTHEXPAND 
+				+incdir+$(UVM_HOME)/src -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC
 
 UVM_DPI_FLAGS := $(UVM_HOME)/src/dpi/uvm_dpi.cc -CFLAGS -DUVM_DPI_NO_PLI
 

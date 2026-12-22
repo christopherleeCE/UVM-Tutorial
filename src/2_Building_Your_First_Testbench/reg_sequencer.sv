@@ -11,7 +11,7 @@ class reg_sequencer extends uvm_sequencer #(reg_transaction);
 endclass
 
 //some example code
-`ifndef DONT_DEF
+`ifdef DONT_DEF
 class reg_limited_sequence extends uvm_sequence #(reg_transaction);
 
     `uvm_object_utils(reg_limited_sequence)

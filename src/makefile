@@ -10,7 +10,7 @@ SHELL		:= /bin/bash
 
 VERILATOR	:= verilator
 UVM_HOME	?= $(HOME)/src/uvm
-SV_DIR		?= ./0_UVM_Hello_World
+SV_DIR		?= ./1_Introduction
 SEED		?= 1
 TRACE		?= 1
 COVERAGE	?= 0
@@ -23,7 +23,7 @@ TB_FILES := $(UVM_HOME)/src/uvm_pkg.sv \
 			./uvm_tb/uvm_tb_pkg.sv \
 			./uvm_tb/uvm_tb.sv
 
-SRC_FILES	:= $(UVM_HOME)/src/uvm_pkg.sv $(SV_DIR)/*.sv
+SRC_FILES	:= $(UVM_HOME)/src/uvm_pkg.sv $(SV_DIR)/reg_if.sv $(SV_DIR)/reg_block.sv $(SV_DIR)/reg_pkg.sv $(SV_DIR)/tb_top.sv
 
 SIM_EXE		:= $(BUILD_DIR)/sim
 

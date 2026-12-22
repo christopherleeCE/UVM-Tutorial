@@ -2,16 +2,16 @@ class reg_driver extends uvm_driver #(reg_transaction);
 
     `uvm_component_utils(reg_driver)
 
-    function new(string name, uvm_component parent);
-        super.new(name, parent);
-    endfunction
-
     //virtual handle (a refrence to a real handle in top (the interface))
     //starts as null, points to nothing
     virtual reg_if vif;
 
+    function new(string name, uvm_component parent);
+        super.new(name, parent);
+    endfunction
+
     virtual function void build_phase(uvm_phase phase);
-    super.build_phase(phase);
+        super.build_phase(phase);
 
         //look up a virtual reg_if stored under the name "vif" that is visible
         //from this component's scope; on success, deep copy the handle into vif
@@ -45,10 +45,9 @@ class reg_driver extends uvm_driver #(reg_transaction);
             vif.rd_en <= tr.rd_en;
             vif.addr  <= tr.addr;
             vif.wdata <= tr.wdata;
-            @(posedge vif.clk); //on this clk edge ports are driven with stimulus
 
-            // Clear the request now that the DUT has sampled it once, so it is not repeated
-            vif.wr_en <= 0;
+            @(posedge vif.clk); //on this clk edge ports are driven with stimulus
+            vif.wr_en <= 0;     // Clear the request now that the DUT has sampled it once, so it is not repeated
             vif.rd_en <= 0;
 
             // 3. For a read, rdata isn't valid until one cycle later
@@ -62,7 +61,5 @@ class reg_driver extends uvm_driver #(reg_transaction);
             seq_item_port.item_done();
         end
     endtask
-
-
-
+    
 endclass

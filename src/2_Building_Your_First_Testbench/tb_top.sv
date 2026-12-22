@@ -1,6 +1,7 @@
 module tb_top;
 
     import uvm_pkg::*;
+    import reg_pkg::*;
     `include "uvm_macros.svh"
 
     bit clk; //inits to zero
@@ -8,6 +9,13 @@ module tb_top;
 
     reg_if reg_if0 (clk);
     reg_block dut0 (reg_if0);
+
+    initial begin
+        reg_if0.rst_n = 0;
+        reg_if0.wr_en = 0;
+        reg_if0.rd_en = 0;
+        #25 reg_if0.rst_n = 1;
+    end
 
     initial begin
         //configure handle

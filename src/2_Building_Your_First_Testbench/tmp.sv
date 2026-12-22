@@ -1,8 +1,9 @@
-`ifndef DONT_DEF
+`ifdef DONT_DEF
 
 // An object derived from uvm_object by itself does not get
 // registered with the UVM factory unless the macro is called
 // within the class definition
+
 
 class my_object extends uvm_object;
 

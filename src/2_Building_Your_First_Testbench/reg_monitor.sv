@@ -2,13 +2,12 @@ class reg_monitor extends uvm_monitor;
 
     `uvm_component_utils(reg_monitor)
 
+    virtual reg_if vif;
+    uvm_analysis_port #(reg_transaction) mon_analysis_port;
+
     function new(string name, uvm_component parent);
         super.new(name, parent);
     endfunction
-
-    virtual reg_if vif;
-
-    uvm_analysis_port #(reg_transaction) mon_analysis_port;
 
     //refrence reg_diriver for more doucumentation about this
     virtual function void build_phase(uvm_phase phase);

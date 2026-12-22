@@ -4,12 +4,12 @@ class reg_env extends uvm_env;
 
     `uvm_component_utils(reg_env)
 
+    reg_agent      m_agent;
+    reg_scoreboard m_scoreboard;
+
     function new(string name, uvm_component parent);
         super.new(name, parent);
     endfunction
-
-    reg_agent      m_agent;
-    reg_scoreboard m_scoreboard;
 
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);

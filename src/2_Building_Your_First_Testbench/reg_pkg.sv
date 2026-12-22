@@ -1,0 +1,22 @@
+
+
+// reg_if.sv     - interface reg_if
+// reg_block.sv  - module reg_block (the DUT)
+// reg_pkg.sv    - package reg_pkg: every class from section 2 to 11
+// tb_top.sv     - module tb_top
+
+package reg_pkg;
+    import uvm_pkg::*;
+    `include "uvm_macros.svh"
+
+    `include "2_Building_Your_First_Testbench/reg_transaction.sv"
+    `include "2_Building_Your_First_Testbench/reg_driver.sv"
+    `include "2_Building_Your_First_Testbench/reg_monitor.sv"
+    `include "2_Building_Your_First_Testbench/reg_coverage.sv"
+    `include "2_Building_Your_First_Testbench/reg_sequencer.sv"
+    `include "2_Building_Your_First_Testbench/reg_sequence.sv"
+    `include "2_Building_Your_First_Testbench/reg_agent.sv"
+    `include "2_Building_Your_First_Testbench/reg_scoreboard.sv"
+    `include "2_Building_Your_First_Testbench/reg_env.sv"
+    `include "2_Building_Your_First_Testbench/reg_test.sv"
+endpackage

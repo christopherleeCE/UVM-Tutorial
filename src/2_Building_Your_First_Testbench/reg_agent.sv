@@ -4,14 +4,14 @@ class reg_agent extends uvm_agent;
 
     `uvm_component_utils(reg_agent)
 
-    function new(string name, uvm_component parent);
-        super.new(name, parent);
-    endfunction
-
     reg_driver    m_driver;
     reg_monitor   m_monitor;
     reg_sequencer m_sequencer;
     reg_coverage  m_coverage;
+
+    function new(string name, uvm_component parent);
+        super.new(name, parent);
+    endfunction
 
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);

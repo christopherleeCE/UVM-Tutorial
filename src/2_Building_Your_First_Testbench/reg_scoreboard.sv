@@ -4,20 +4,20 @@ class reg_scoreboard extends uvm_scoreboard;
 
     `uvm_component_utils(reg_scoreboard)
 
+    //unlike coverage, we have to imp our analysis_import
+    uvm_analysis_imp #(reg_transaction, reg_scoreboard) ap_imp;
+
+    bit [7:0] expected_mem [16]; //gold_regfile
+    bit       written [16];
+
     function new(string name, uvm_component parent);
         super.new(name, parent);
     endfunction
-
-    //unlike coverage, we have to imjp our analysis_import
-    uvm_analysis_imp #(reg_transaction, reg_scoreboard) ap_imp;
 
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
         ap_imp = new("ap_imp", this);
     endfunction
-
-    bit [7:0] expected_mem [16]; //gold_regfile
-    bit       written [16];
 
     //called automaticlly whenever the monitor posts an export (thats captured???)
     virtual function void write(reg_transaction tr);

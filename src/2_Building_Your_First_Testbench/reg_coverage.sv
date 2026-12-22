@@ -4,12 +4,12 @@ class reg_coverage extends uvm_subscriber #(reg_transaction);
 
     `uvm_component_utils(reg_coverage)
 
+    reg_transaction trans;
+
     covergroup cg_reg_transaction;
         coverpoint trans.addr;
         coverpoint trans.wr_en;
     endgroup
-
-    reg_transaction trans;
 
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -21,9 +21,10 @@ class reg_coverage extends uvm_subscriber #(reg_transaction);
         cg_reg_transaction.sample();
     endfunction
 
-    virtual function void connect_phase(uvm_phase phase);
-        super.connect_phase(phase);
-        m_monitor.mon_analysis_port.connect(m_coverage.analysis_export);
-    endfunction
+    //TODO NOT HERE
+    // virtual function void connect_phase(uvm_phase phase);
+    //     super.connect_phase(phase);
+    //     m_monitor.mon_analysis_port.connect(m_coverage.analysis_export);
+    // endfunction
 
 endclass

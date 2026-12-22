@@ -4,11 +4,11 @@ class reg_test extends uvm_test;
 
     `uvm_component_utils(reg_test)
 
+    reg_env m_top_env;
+
     function new(string name, uvm_component parent);
         super.new(name, parent);
     endfunction
-
-    reg_env m_top_env;
 
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
@@ -40,6 +40,7 @@ class reg_test extends uvm_test;
 
 endclass
 
+`ifdef DONT_DEF
 class reg_write_only_test extends reg_test;
 
     `uvm_component_utils(reg_write_only_test)
@@ -58,3 +59,4 @@ class reg_write_only_test extends reg_test;
     endtask
 
 endclass
+`endif
